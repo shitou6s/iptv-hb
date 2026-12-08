@@ -4,16 +4,8 @@
 
 ## 订阅地址
 
-GitHub Pages（本仓库）：
-
 ```
 https://shitou6s.github.io/iptv-hb/playlist.m3u
-```
-
-备用镜像：
-
-```
-https://hebei-mobile-iptv.app.workbuddy.host/playlist.m3u?sharecode=IVRUOQFJXQ
 ```
 
 ## 频道构成
