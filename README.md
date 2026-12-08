@@ -30,3 +30,9 @@ https://shitou6s.github.io/iptv-hb/playlist.m3u
 ## 免责
 
 所有流地址均来自公开网络，仅供个人学习与测试使用，请勿用于商业用途。
+
+## 致谢
+
+感谢 [wind005/TVlive](https://github.com/wind005/TVlive) 的作者 **wind005**。
+
+该项目整理了电视台台标资源（`https://live.404003.xyz/LOGO/{频道名}.png`）与一套直播源整理、测试、筛选工具，本列表的整理思路与频道核对工作从中获益。如果这个列表对你有帮助，也请给原作者的项目点一个 Star。
