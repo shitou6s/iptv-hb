@@ -4,10 +4,16 @@
 
 ## 订阅地址
 
-启用 GitHub Pages 后：
+GitHub Pages（本仓库）：
 
 ```
-https://<用户名>.github.io/<仓库名>/playlist.m3u
+https://shitou6s.github.io/iptv-hb/playlist.m3u
+```
+
+备用镜像：
+
+```
+https://hebei-mobile-iptv.app.workbuddy.host/playlist.m3u?sharecode=IVRUOQFJXQ
 ```
 
 ## 频道构成
