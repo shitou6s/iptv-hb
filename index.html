@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>河北移动 IPTV 播放列表 · 订阅地址</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+  :root{
+    --bg:#0f1115; --card:#171a21; --line:#262b35; --fg:#e8ebf0; --dim:#8b95a6; --accent:#3b82f6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;padding:32px 20px 64px}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 6px;font-weight:600}
+  .sub{color:var(--dim);font-size:13px;margin-bottom:26px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+  .label{font-size:12px;color:var(--dim);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+  .url{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all;color:#93c5fd;background:#0d1017;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer}
+  button.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+  button:active{opacity:.8}
+  .meta{display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+  .meta b{color:var(--fg);font-weight:600}
+  ol{margin:8px 0 0;padding-left:20px;color:var(--dim);font-size:13.5px}
+  ol li{margin:5px 0}
+  .ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px;font-size:13px;color:var(--dim)}
+  .ch span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:#1f2937;border:1px solid var(--line);color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;opacity:0;transition:.22s;pointer-events:none}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>河北移动 IPTV · 最优画质播放列表</h1>
+  <div class="sub">共 83 个频道（CCTV 全系 / 卫视 / 剧场 / 体育 / 少儿），按频道号排序，直连河北移动 CDN。</div>
+
+  <div class="card">
+    <div class="label">订阅地址（填进播放器）</div>
+    <div class="url" id="m3u">https://hebei-mobile-iptv.app.workbuddy.host/playlist.m3u?sharecode=IVRUOQFJXQ</div>
+    <div class="row">
+      <button onclick="copyUrl()">复制订阅地址</button>
+      <a href="playlist.m3u" download><button class="ghost">下载 .m3u 文件</button></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="meta">
+      <div>频道数 <b>83</b></div>
+      <div>格式 <b>M3U8 / HLS</b></div>
+      <div>分组 <b>河北移动</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">使用方法</div>
+    <ol>
+      <li>复制上面的订阅地址。</li>
+      <li>在 IPTV 播放器（如 TiviMate、DIYP、影视仓、Kodi）中新增「M3U 播放列表」或「远程订阅」，粘贴地址保存。</li>
+      <li>源为河北移动内网 CDN 直播流，需在河北移动宽带/家庭网络下播放，跨网或省外可能无法加载。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="label">频道列表</div>
+    <div class="ch" id="chlist"></div>
+  </div>
+</div>
+<div class="toast" id="toast">已复制</div>
+<script>
+const CH = ["CCTV-1","CCTV-2","CCTV-3","CCTV-4","CCTV-5","CCTV-5+","CCTV-6","CCTV-7","CCTV-8","CCTV-9","CCTV-10","CCTV-11","CCTV-12","CCTV-13","CCTV-14","CCTV-15","CCTV-16","CCTV-17","河北卫视","湖南卫视","浙江卫视","江苏卫视","广东卫视","东方卫视","北京卫视","深圳卫视","天津卫视","山东卫视","湖北卫视","黑龙江卫视","安徽卫视","四川卫视","江西卫视","河南卫视","东南卫视","云南卫视","重庆卫视","广西卫视","辽宁卫视","山西卫视","贵州卫视","青海卫视","甘肃卫视","内蒙古卫视","宁夏卫视","陕西卫视","吉林卫视","新疆卫视","西藏卫视","旅游卫视","北京纪实","中国教育-1","山东教育","中国教育4套","金鹰卡通","卡酷少儿","优漫卡通","精品体育","怡伴健康","爱情喜剧","古装剧场","动作电影","军旅剧场","热播精选","家庭剧场","烽烟剧场","精品综合","军事评论","农业致富","谍战大剧","惊悚悬疑","精品大剧","中国功夫","潮妈辣婆","黑莓电影","黑莓动画","哒啵赛事","炫舞未来","睛彩篮球","睛彩竞技","运动文旅","哒啵电竞","睛彩青少"];
+document.getElementById('chlist').innerHTML = CH.map(c=>`<span>${c}</span>`).join('');
+function copyUrl(){
+  const t = document.getElementById('m3u').textContent.trim();
+  const done = () => { const el=document.getElementById('toast'); el.classList.add('on'); setTimeout(()=>el.classList.remove('on'),1400); };
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(done).catch(fallback); } else { fallback(); }
+  function fallback(){
+    const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done();
+  }
+}
+</script>
+</body>
+</html>
